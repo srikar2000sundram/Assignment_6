@@ -120,6 +120,8 @@ async def _reference(args: argparse.Namespace) -> None:
 
 
 def main() -> None:
+    for stream in (sys.stdout, sys.stderr):  # models may reply with emoji; Windows consoles default to a narrow encoding
+        stream.reconfigure(encoding="utf-8", errors="replace")
     parser = argparse.ArgumentParser(description="Chat with the Sunrise Hostel concierge")
     parser.add_argument("--guest", default=REFERENCE_GUEST, help="guest id from data/guests.json (default g001, room 305)")
     parser.add_argument("--prompt", help="send one prompt and exit")

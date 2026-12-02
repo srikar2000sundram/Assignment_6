@@ -24,7 +24,7 @@ nodes = [
      "notes": "Step 2 and 3 of the brief: hides emails, phones and tokens, then works out severity_hint and urgency."},
     {"parameters": {"promptType": "define", "text": "={{ $json.agent_prompt }}", "options": {"systemMessage": SYSTEM_PROMPT, "maxIterations": 4}},
      "id": "n3", "name": AGENT, "type": "@n8n/n8n-nodes-langchain.agent", "typeVersion": 1.7, "position": [540, 0]},
-    {"parameters": {"model": "meta-llama/llama-3.3-70b-instruct:free", "options": {"temperature": 0}},
+    {"parameters": {"model": "nvidia/nemotron-3.5-lightning:free", "options": {"temperature": 0}},
      "id": "n4", "name": MODEL, "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter", "typeVersion": 1, "position": [500, 240],
      "credentials": {"openRouterApi": {"id": "REPLACE_ME", "name": "OpenRouter account"}}},
     {"parameters": {"toolDescription": "Look up which ShopNow team owns a kind of problem. Give a short description of the symptom, for example 'checkout fails at payment' or 'search shows no products'. Returns up to three teams with what they own, typical symptoms, the on-call contact and the escalation channel. Always call this before choosing a team.",

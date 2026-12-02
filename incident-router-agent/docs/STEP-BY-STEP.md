@@ -57,7 +57,7 @@ Commands are for Windows PowerShell or Git Bash; macOS/Linux differences are not
   1. Go to <https://openrouter.ai> and sign up (no card needed).
   2. Open <https://openrouter.ai/keys> and create a key. Copy it.
   3. Open <https://openrouter.ai/models?q=free> and pick a free model that lists **tools** (tool calling). Note its name,
-     for example `meta-llama/llama-3.3-70b-instruct:free`.
+     for example `nvidia/nemotron-3.5-lightning:free`.
 * **Why:** the "agent" needs a model that can decide to call the directory tool.
 * **Expect:** a key that starts with `sk-or-`.
 * **No account option:** install Ollama (<https://ollama.com>), run `ollama pull llama3.1`, and use `LLM_MODEL=ollama/llama3.1`.
@@ -70,7 +70,7 @@ Commands are for Windows PowerShell or Git Bash; macOS/Linux differences are not
   ```
   Open `.env` in a text editor and fill in:
   ```text
-  LLM_MODEL=openrouter/meta-llama/llama-3.3-70b-instruct:free
+  LLM_MODEL=openrouter/nvidia/nemotron-3.5-lightning:free
   OPENROUTER_API_KEY=sk-or-...your key...
   ```
   The model name has the prefix `openrouter/` and then the model name from the website.

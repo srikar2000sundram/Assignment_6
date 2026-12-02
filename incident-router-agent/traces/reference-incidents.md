@@ -1,6 +1,6 @@
 # Reference incidents
 
-Model: `none (keyword router)`
+Model: `openrouter/nvidia/nemotron-3.5-lightning:free`
 
 ## E1 Payments, serious and ongoing
 
@@ -13,8 +13,8 @@ CONTACT: Payments backend
   On-call contact: payments-oncall@shopnow.example
   Escalation channel: #payments-oncall
 
-DO THIS FIRST: Send the details to the on-call contact and the escalation channel, and ask for an answer soon.
-WHY: The report matches what Payments backend usually handles.
+DO THIS FIRST: Send the incident summary to the payments on-call contact (payments-oncall@shopnow.example) and post in the #payments-oncall channel.
+WHY: The payments team owns checkout and payment processing and can investigate and resolve the declined payments.
 PRIVACY: 2 personal or secret item(s) were hidden before analysis.
 ```
 
@@ -29,8 +29,8 @@ CONTACT: Catalog and search
   On-call contact: catalog-oncall@shopnow.example
   Escalation channel: #catalog-search
 
-DO THIS FIRST: Log a ticket for the team and tell the customer it has been passed on. No need to call anyone.
-WHY: The report matches what Catalog and search usually handles.
+DO THIS FIRST: Log a ticket with the Catalog and search team so they can investigate why some products aren't showing in search.
+WHY: The Catalog and search team owns product listings and search functionality.
 ```
 
 ## E3 Login, large and long
@@ -44,8 +44,8 @@ CONTACT: Accounts and login
   On-call contact: accounts-oncall@shopnow.example
   Escalation channel: #accounts-identity
 
-DO THIS FIRST: Call or page the on-call contact right now and give them the details below.
-WHY: The report matches what Accounts and login usually handles.
+DO THIS FIRST: Page the on-call person for Accounts and login immediately to address the login outage.
+WHY: This team owns sign-in functionality and can resolve the 503 error affecting login.
 PRIVACY: 1 personal or secret item(s) were hidden before analysis.
 ```
 
@@ -60,8 +60,8 @@ CONTACT: Orders and delivery
   On-call contact: orders-oncall@shopnow.example
   Escalation channel: #orders-delivery
 
-DO THIS FIRST: Send the details to the on-call contact and the escalation channel, and ask for an answer soon.
-WHY: The report matches what Orders and delivery usually handles.
+DO THIS FIRST: Contact the Orders and delivery on-call (orders-oncall@shopnow.example) and post the incident in the #orders-delivery channel.
+WHY: Orders and delivery team owns tracking information and shipping status.
 ```
 
 ## E5 Unclear, unknown team
@@ -75,4 +75,5 @@ CONTACT: Unknown (not found in the Team Directory, ask your team lead)
 
 DO THIS FIRST: No team in the directory matches this problem. Ask your team lead which team should take it.
 WHY: No keyword in the report matched the Team Directory.
+NOTE: The AI assistant was not available, so a simple keyword match was used instead.
 ```

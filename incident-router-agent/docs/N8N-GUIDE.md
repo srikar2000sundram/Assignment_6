@@ -60,7 +60,7 @@ Open <http://localhost:5678> and create the free local owner account.
 
 1. Open the **OpenRouter Chat Model** node, **Credential to connect with**, **Create new credential**.
 2. Paste your OpenRouter key (the same one as in `.env`), save.
-3. Check the **Model** field holds a free model that supports tools (for example `meta-llama/llama-3.3-70b-instruct:free`).
+3. Check the **Model** field holds a free model that supports tools (for example `nvidia/nemotron-3.5-lightning:free`).
 
 ## Step 5. Test it
 

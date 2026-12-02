@@ -17,7 +17,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=ROOT / ".env", env_prefix="", extra="ignore")
 
     # A free OpenRouter model that supports tool calling. Free model names change: check https://openrouter.ai/models?q=free
-    llm_model: str = "openrouter/meta-llama/llama-3.3-70b-instruct:free"
+    llm_model: str = "openrouter/nvidia/nemotron-3.5-lightning:free"
     use_llm: bool = True  # USE_LLM=false runs the rule based router only (no model, no key, no internet)
     team_directory: Path = ROOT / "data" / "team_directory.csv"
     max_steps: int = 4  # most tool rounds the agent may use for one incident

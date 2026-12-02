@@ -33,7 +33,7 @@ python scripts/offline_pipeline_check.py
 Create a free key at <https://openrouter.ai/keys> (no card). Choose a free model that supports tools at
 <https://openrouter.ai/models?q=free>. Copy `.env.example` to `.env` and fill in:
 ```text
-LLM_MODEL=openrouter/meta-llama/llama-3.3-70b-instruct:free
+LLM_MODEL=openrouter/nvidia/nemotron-3.5-lightning:free
 OPENROUTER_API_KEY=sk-or-...
 ```
 No account option: install Ollama, run `ollama pull llama3.1`, set `LLM_MODEL=ollama/llama3.1`.

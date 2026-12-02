@@ -54,7 +54,7 @@
     },
     {
       "parameters": {
-        "model": "meta-llama/llama-3.3-70b-instruct:free",
+        "model": "nvidia/nemotron-3.5-lightning:free",
         "options": {
           "temperature": 0
         }

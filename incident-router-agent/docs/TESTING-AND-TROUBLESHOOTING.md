@@ -31,7 +31,7 @@ log incident ids (not text), run several workers, load the directory from the sh
 
 | Setting | Default | Meaning |
 | ------- | ------- | ------- |
-| `LLM_MODEL` | `openrouter/meta-llama/llama-3.3-70b-instruct:free` | Any litellm model name |
+| `LLM_MODEL` | `openrouter/nvidia/nemotron-3.5-lightning:free` | Any litellm model name |
 | `OPENROUTER_API_KEY` | (empty) | Your free key |
 | `USE_LLM` | `true` | `false` runs the keyword router only |
 | `TEAM_DIRECTORY` | `data/team_directory.csv` | Path to the directory CSV |

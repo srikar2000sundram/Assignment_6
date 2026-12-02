@@ -32,6 +32,8 @@ async def run_examples(settings: Settings) -> str:
 
 
 def main() -> None:
+    for stream in (sys.stdout, sys.stderr):  # models may reply with emoji; Windows consoles default to a narrow encoding
+        stream.reconfigure(encoding="utf-8", errors="replace")
     parser = argparse.ArgumentParser(description="ShopNow incident router")
     parser.add_argument("message", nargs="?", help="what the front desk knows, in a sentence")
     parser.add_argument("--no-llm", action="store_true", help="use the keyword router only")

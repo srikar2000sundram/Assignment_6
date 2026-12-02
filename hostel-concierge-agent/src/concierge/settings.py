@@ -34,7 +34,7 @@ class Policy(BaseModel):
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=ROOT / ".env", env_prefix="", extra="ignore")
 
-    llm_model: str = "openrouter/meta-llama/llama-3.3-70b-instruct:free"  # a FREE OpenRouter model; any litellm model works (ollama/llama3.1 is fully local)
+    llm_model: str = "openrouter/nvidia/nemotron-3.5-lightning:free"  # a FREE OpenRouter model; any litellm model works (ollama/llama3.1 is fully local)
     hostel_today: date = date(2026, 11, 27)  # the mock "today" so the data and the prompts stay valid
     hostel_data: Path = ROOT / "data" / "guests.json"
     policy_file: Path = ROOT / "config" / "policy.json"

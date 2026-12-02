@@ -69,7 +69,10 @@ def get_booking(ctx: Context, room: str | None = None) -> dict[str, Any]:
     context, error = _context(ctx)
     if error:
         return error
-    if room is not None and str(room).strip() and str(room).strip() != context["room"]:
+    asked = str(room).strip() if room is not None else ""
+    if asked.lower() in {"none", "null", "n/a", "undefined"}:  # some models send the word instead of leaving the field out
+        asked = ""
+    if asked and asked != context["room"]:
         return _fail("access_denied", "You can only view your own booking. I cannot share details of another room.")
     return {"ok": True, "booking": _public(context["booking"]), "today": TODAY.isoformat()}
 
