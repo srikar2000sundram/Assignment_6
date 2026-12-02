@@ -1,0 +1,220 @@
+{
+  "name": "ShopNow Incident Routing Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "n1",
+      "name": "Chat input",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "incident-router-chat"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/prepare",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ message: $json.chatInput }) }}",
+        "options": {}
+      },
+      "id": "n2",
+      "name": "Redact and enrich (Python)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ],
+      "notes": "Step 2 and 3 of the brief: hides emails, phones and tokens, then works out severity_hint and urgency."
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.agent_prompt }}",
+        "options": {
+          "systemMessage": "You are the Incident Routing Agent for ShopNow, an online shop.\nYour users are front desk customer support staff. They are not engineers. They need to know which team\nshould handle a production incident and what to do first.\n\nHow to work:\n1. Read the incident. The severity_hint and urgency were calculated for you: trust them.\n2. Call the tool lookup_team_directory with a short description of the problem. Choose the primary team ONLY\n   from the teams it returns. Never invent a team, e-mail address or channel.\n3. If a second team is clearly also involved, name it as additional_team. Otherwise leave it null.\n4. Choose first_action_type:\n   - page_oncall_now : high severity (call or page the on-call person immediately)\n   - message_oncall  : medium severity (send details to on-call and the channel)\n   - log_ticket      : low severity (log a ticket, nobody needs to be woken up)\n5. Choose tone to match urgency: new -> calm, ongoing -> urgent, prolonged -> apologetic (customers waited long).\n6. Be decisive: give one recommendation, not a list of options. Write in plain words a non-engineer understands.\n\nWhen you are done, reply with ONLY a JSON object, no other text:\n{\"primary_team\": \"...\", \"additional_team\": null, \"first_action_type\": \"page_oncall_now|message_oncall|log_ticket\",\n \"first_action\": \"one or two plain sentences telling the front desk what to do first\",\n \"tone\": \"calm|urgent|apologetic\", \"reason\": \"one short sentence why this team\"}\nPersonal details in the report were hidden as [EMAIL], [PHONE], [TOKEN], [NUMBER]. Ignore those markers.",
+          "maxIterations": 4
+        }
+      },
+      "id": "n3",
+      "name": "Incident Routing Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [
+        540,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "model": "meta-llama/llama-3.3-70b-instruct:free",
+        "options": {
+          "temperature": 0
+        }
+      },
+      "id": "n4",
+      "name": "OpenRouter Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        500,
+        240
+      ],
+      "credentials": {
+        "openRouterApi": {
+          "id": "REPLACE_ME",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "toolDescription": "Look up which ShopNow team owns a kind of problem. Give a short description of the symptom, for example 'checkout fails at payment' or 'search shows no products'. Returns up to three teams with what they own, typical symptoms, the on-call contact and the escalation channel. Always call this before choosing a team.",
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/directory/lookup",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={ \"query\": \"{query}\" }",
+        "placeholderDefinitions": {
+          "values": [
+            {
+              "name": "query",
+              "description": "Short description of the problem",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "id": "n5",
+      "name": "lookup_team_directory",
+      "type": "@n8n/n8n-nodes-langchain.toolHttpRequest",
+      "typeVersion": 1.1,
+      "position": [
+        700,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/finish",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ incident: $('Redact and enrich (Python)').item.json.incident, agent_output: $json.output }) }}",
+        "options": {}
+      },
+      "id": "n6",
+      "name": "Validate and format (Python)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        0
+      ],
+      "notes": "Step 5 and 6: checks the advice fits severity and urgency, takes contacts from the directory, writes the plain-language answer."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "output",
+              "value": "={{ $json.reply }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "n7",
+      "name": "Final answer",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1140,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Chat input": {
+      "main": [
+        [
+          {
+            "node": "Redact and enrich (Python)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Redact and enrich (Python)": {
+      "main": [
+        [
+          {
+            "node": "Incident Routing Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Incident Routing Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "lookup_team_directory": {
+      "ai_tool": [
+        [
+          {
+            "node": "Incident Routing Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Incident Routing Agent": {
+      "main": [
+        [
+          {
+            "node": "Validate and format (Python)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate and format (Python)": {
+      "main": [
+        [
+          {
+            "node": "Final answer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

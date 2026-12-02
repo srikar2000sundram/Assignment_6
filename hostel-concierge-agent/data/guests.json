@@ -1,0 +1,53 @@
+{
+  "_comment": "Mock data for the fictional Sunrise Hostel. Nothing here is real. The mock 'today' used by the app is 2026-11-27 (see HOSTEL_TODAY).",
+  "guests": [
+    {
+      "id": "g001",
+      "name": "Asha Verma",
+      "room": "305",
+      "check_in": "2026-11-25",
+      "checkout": "2026-11-28",
+      "status": "checked-in"
+    },
+    {
+      "id": "g002",
+      "name": "Rohan Mehta",
+      "room": "204",
+      "check_in": "2026-11-26",
+      "checkout": "2026-11-30",
+      "status": "checked-in"
+    },
+    {
+      "id": "g003",
+      "name": "Meera Nair",
+      "room": "112",
+      "check_in": "2026-11-20",
+      "checkout": "2026-11-24",
+      "status": "checked-out"
+    },
+    {
+      "id": "g004",
+      "name": "Karan Singh",
+      "room": "410",
+      "check_in": "2026-12-02",
+      "checkout": "2026-12-05",
+      "status": "booked"
+    },
+    {
+      "id": "g005",
+      "name": "Lina Joseph",
+      "room": "118",
+      "check_in": "2026-11-27",
+      "checkout": "2026-11-29",
+      "status": "booked"
+    },
+    {
+      "id": "g006",
+      "name": "Dev Patel",
+      "room": "220",
+      "check_in": "2026-11-24",
+      "checkout": "2026-11-27",
+      "status": "checked-in"
+    }
+  ]
+}

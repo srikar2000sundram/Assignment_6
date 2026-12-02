@@ -1,0 +1,6 @@
+{
+  "_comment": "Which MCP tools may run freely and which must pause for the guest's approval. Enforced in code (agent.py and mcp_server.py), not by the prompt. A tool that is in neither list is refused.",
+  "max_steps": 6,
+  "read_only_tools": ["get_booking"],
+  "approval_required_tools": ["change_booking_status"]
+}

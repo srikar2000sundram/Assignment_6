@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShopNow Incident Router</title>
+<style>
+  body { font-family: system-ui, Segoe UI, Arial, sans-serif; max-width: 720px; margin: 24px auto; padding: 0 16px; color: #1e293b; }
+  h1 { font-size: 1.3rem; color: #0f2a4a; }
+  textarea { width: 100%; min-height: 90px; padding: 10px; font: inherit; box-sizing: border-box; }
+  button { margin-top: 8px; padding: 10px 18px; font: inherit; background: #0f2a4a; color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+  pre { background: #f1f5f9; border-left: 5px solid #0e9aa7; padding: 14px; white-space: pre-wrap; font: 0.95rem/1.5 Consolas, monospace; }
+  .hint { color: #64748b; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<h1>ShopNow Incident Router</h1>
+<p class="hint">Describe the problem in one or two sentences. Say how many customers and how long it has been going on, if you know.
+Example: <em>Customers say checkout fails with "payment declined", about 300 customers, started 45 minutes ago.</em></p>
+<textarea id="msg" placeholder="What has been reported?"></textarea><br>
+<button id="go">Which team should handle this?</button>
+<pre id="out">The answer appears here.</pre>
+<script>
+document.getElementById('go').onclick = async () => {
+  const out = document.getElementById('out');
+  const message = document.getElementById('msg').value.trim();
+  if (!message) { out.textContent = 'Please type what has been reported.'; return; }
+  out.textContent = 'Working...';
+  try {
+    const r = await fetch('/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message }) });
+    const data = await r.json();
+    out.textContent = r.ok ? data.reply : 'Something went wrong: ' + JSON.stringify(data);
+  } catch (e) { out.textContent = 'Could not reach the service: ' + e; }
+};
+</script>
+</body>
+</html>

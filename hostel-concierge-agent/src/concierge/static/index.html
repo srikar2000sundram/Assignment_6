@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunrise Hostel Concierge</title>
+<style>
+  :root { --bg:#0f1420; --card:#171e2e; --text:#e8ecf5; --muted:#93a0b8; --accent:#7c9cff; --ok:#3ecf8e; --warn:#f5a524; --bad:#ff6b6b; }
+  @media (prefers-color-scheme: light) { :root { --bg:#f4f6fb; --card:#fff; --text:#141f33; --muted:#566074; --accent:#2f5bea; } }
+  * { box-sizing:border-box } body { margin:0; font:16px/1.45 system-ui, Segoe UI, sans-serif; background:var(--bg); color:var(--text) }
+  main { max-width:1000px; margin:0 auto; padding:16px; display:grid; gap:16px; grid-template-columns: 2fr 1fr }
+  @media (max-width:800px) { main { grid-template-columns:1fr } }
+  h1 { font-size:1.3rem; margin:0 0 4px } .sub { color:var(--muted); margin-bottom:12px }
+  .card { background:var(--card); border-radius:12px; padding:16px }
+  #chat { height:55vh; overflow:auto; display:flex; flex-direction:column; gap:10px; padding:4px }
+  .msg { max-width:85%; padding:10px 12px; border-radius:12px; white-space:pre-wrap }
+  .user { align-self:flex-end; background:var(--accent); color:#fff } .bot { align-self:flex-start; background:rgba(127,140,170,.18) }
+  .approval { border:2px solid var(--warn); border-radius:12px; padding:12px; align-self:stretch }
+  .row { display:flex; gap:8px; margin-top:10px } input, select, button { font:inherit; padding:10px 12px; border-radius:8px; border:1px solid rgba(127,140,170,.4); background:var(--card); color:var(--text) }
+  input { flex:1 } button { cursor:pointer; background:var(--accent); color:#fff; border:0 } button.secondary { background:transparent; color:var(--text); border:1px solid rgba(127,140,170,.5) }
+  button.approve { background:var(--ok); color:#06210f } button.reject { background:var(--bad) } button:disabled { opacity:.5; cursor:not-allowed }
+  #trace { font:12px/1.4 ui-monospace, Consolas, monospace; white-space:pre-wrap; max-height:70vh; overflow:auto; color:var(--muted) }
+  .pill { display:inline-block; padding:2px 8px; border-radius:99px; background:rgba(127,140,170,.25); font-size:.8rem }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <h1>Sunrise Hostel Concierge</h1>
+    <div class="sub" id="who">Log in as a demo guest to start.</div>
+    <div class="row" id="loginRow">
+      <select id="guest" aria-label="Demo guest"></select>
+      <button id="loginBtn">Log in</button>
+    </div>
+    <div id="chat" aria-live="polite" hidden></div>
+    <form class="row" id="form" hidden>
+      <input id="text" autocomplete="off" placeholder="Ask about your booking, check-in or checkout" aria-label="Message">
+      <button id="send" type="submit">Send</button>
+    </form>
+  </section>
+  <aside class="card">
+    <h1>What the agent did</h1>
+    <div class="sub">Tool calls, approvals and results for the last message.</div>
+    <div id="trace">Nothing yet.</div>
+  </aside>
+</main>
+<script>
+let session = null;
+const $ = (id) => document.getElementById(id);
+const chat = $("chat");
+function add(text, who) { const d = document.createElement("div"); d.className = "msg " + who; d.textContent = text; chat.appendChild(d); chat.scrollTop = chat.scrollHeight; return d; }
+function showTrace(events) {
+  $("trace").textContent = events.length ? events.map(e => JSON.stringify(e, null, 1)).join("\n\n") : "No tools were used.";
+}
+async function api(path, body) {
+  const r = await fetch(path, { method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify(body) });
+  if (!r.ok) throw new Error((await r.json()).detail || r.statusText);
+  return r.json();
+}
+function handle(reply) {
+  showTrace(reply.trace || []);
+  add(reply.text, "bot");
+  if (reply.status === "awaiting_approval" && reply.pending) {
+    const box = document.createElement("div"); box.className = "approval";
+    box.innerHTML = "<strong>Approval needed</strong><div class='sub'></div>";
+    box.querySelector(".sub").textContent = reply.pending.summary;
+    const row = document.createElement("div"); row.className = "row";
+    for (const [label, cls, decision] of [["Approve", "approve", "approve"], ["Reject", "reject", "reject"]]) {
+      const b = document.createElement("button"); b.textContent = label; b.className = cls;
+      b.onclick = async () => { row.querySelectorAll("button").forEach(x => x.disabled = true);
+        try { handle(await api(`/sessions/${session}/approvals/${reply.pending.id}`, { decision })); } catch (e) { add(String(e), "bot"); } };
+      row.appendChild(b);
+    }
+    box.appendChild(row); chat.appendChild(box); chat.scrollTop = chat.scrollHeight;
+  }
+  if (reply.status === "step_limit") add("(stopped by the step limit)", "bot");
+}
+$("loginBtn").onclick = async () => {
+  const r = await api("/login", { guest_id: $("guest").value });
+  session = r.session_id; $("who").textContent = `Logged in as ${r.guest_name} (room ${r.room})`;
+  $("loginRow").hidden = true; chat.hidden = false; $("form").hidden = false; chat.innerHTML = ""; add("Hello! I can show your booking and request check-in or checkout.", "bot"); $("text").focus();
+};
+$("form").onsubmit = async (e) => {
+  e.preventDefault(); const text = $("text").value.trim(); if (!text) return;
+  $("text").value = ""; add(text, "user"); $("send").disabled = true;
+  try { handle(await api(`/sessions/${session}/messages`, { text })); } catch (err) { add("Error: " + err.message, "bot"); }
+  $("send").disabled = false; $("text").focus();
+};
+fetch("/demo-guests").then(r => r.json()).then(list => {
+  $("guest").innerHTML = list.map(g => `<option value="${g.id}">${g.name} · room ${g.room} · ${g.status}</option>`).join("");
+});
+</script>
+</body>
+</html>

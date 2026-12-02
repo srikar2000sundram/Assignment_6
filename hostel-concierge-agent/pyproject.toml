@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hostel-concierge-agent"
+version = "0.1.0"
+description = "Sunrise Hostel concierge: a single tool-calling agent with an MCP server and human approval"
+requires-python = ">=3.11"
+dependencies = [
+  "mcp>=1.12,<2",
+  "fastapi>=0.110",
+  "uvicorn[standard]>=0.29",
+  "litellm>=1.40",
+  "pydantic>=2.6",
+  "pydantic-settings>=2.2",
+  "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "anyio>=4", "httpx>=0.27"]
+
+[project.scripts]
+concierge-chat = "concierge.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
