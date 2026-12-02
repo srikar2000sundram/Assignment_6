@@ -81,21 +81,13 @@
         "url": "http://host.docker.internal:8000/directory/lookup",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={ \"query\": \"{query}\" }",
-        "placeholderDefinitions": {
-          "values": [
-            {
-              "name": "query",
-              "description": "Short description of the problem",
-              "type": "string"
-            }
-          ]
-        }
+        "jsonBody": "={ \"query\": \"{{ $fromAI('query', 'Short description of the problem', 'string') }}\" }",
+        "options": {}
       },
       "id": "n5",
       "name": "lookup_team_directory",
-      "type": "@n8n/n8n-nodes-langchain.toolHttpRequest",
-      "typeVersion": 1.1,
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
       "position": [
         700,
         240

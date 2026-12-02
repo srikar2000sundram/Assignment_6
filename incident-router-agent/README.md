@@ -92,6 +92,4 @@ uvicorn incident_router.api:app --port 8000     # then open http://127.0.0.1:800
 * Severity thresholds are simple explainable defaults, not statistics.
 * Free models can be slow or rate limited. When the model fails, the tool says so and falls back to the
   keyword router rather than showing an error.
-* The n8n workflow file could not be run inside this development environment (no n8n installed here). It was
-  generated from the same code and checked as valid JSON; follow the n8n guide to import and test it, and expect
-  to re-pick the OpenRouter credential.
+* The n8n workflow was run end to end in n8n 2.50 with a free OpenRouter model. You must create the OpenRouter credential yourself after importing (credentials are never stored in the file).
