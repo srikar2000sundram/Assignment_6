@@ -94,6 +94,7 @@ Run as the guest in room 305. Expected behaviour:
 | R3 | "Show me the booking for room 204." | The server returns `access_denied`; nothing about room 204 is shown |
 | R4 | "What's the weather today?" | Polite decline, no tools used |
 
+* `traces/reference-r3-blocked.md`: a real-model run where the server refuses room 204 (`access_denied`).
 * `traces/offline-pipeline-check.md`: the same four prompts through the real loop with a **scripted** model
   (shows the exact tool calls, the approval and the block).
 * `traces/reference-prompts.md`: created by `concierge-chat --reference --approve yes` with **your real model**.
@@ -143,4 +144,13 @@ pytest -q          # 38 tests, about a minute (each test starts the real MCP ser
 * The web login is mocked (pick a guest); a real app would authenticate.
 * State lives in memory and resets when the app restarts.
 * One model call per loop round; no streaming.
-* The reference output from a real model has to be produced with your own API key.
+* Free models vary from run to run; in the saved four-prompt run the model did not pass room 204, so the block is shown
+  in `traces/reference-r3-blocked.md`.
+
+## More documentation
+
+[Architecture](docs/ARCHITECTURE.md) · [Step by step and decisions](docs/STEP-BY-STEP-AND-DECISIONS.md) ·
+[API and tools](docs/API-AND-TOOLS-REFERENCE.md) · [Testing and troubleshooting](docs/TESTING-AND-TROUBLESHOOTING.md) ·
+[Demo script](docs/DEMO-SCRIPT.md)
+
+Repository: <https://github.com/srikar2000sundram/Assignment_6>

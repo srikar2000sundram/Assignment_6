@@ -93,3 +93,5 @@ uvicorn incident_router.api:app --port 8000     # then open http://127.0.0.1:800
 * Free models can be slow or rate limited. When the model fails, the tool says so and falls back to the
   keyword router rather than showing an error.
 * The n8n workflow was run end to end in n8n 2.50 with a free OpenRouter model. You must create the OpenRouter credential yourself after importing (credentials are never stored in the file).
+
+Repository: <https://github.com/srikar2000sundram/Assignment_6>
