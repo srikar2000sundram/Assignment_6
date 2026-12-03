@@ -50,7 +50,7 @@ Terminal: `concierge-chat --guest g001` (it asks you to approve or reject).
 Web: `uvicorn concierge.api:app --port 8000`, open <http://127.0.0.1:8000>, pick **Asha Verma (room 305)**, chat, and
 press the **Approve** button when asked.
 
-### Step 8. Show the step limit (for the video)
+### Step 8. Show the step limit
 ```bash
 concierge-chat --guest g001 --max-steps 2 --prompt "Keep checking my booking and tell me each time until it changes to checked-out."
 ```

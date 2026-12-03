@@ -105,10 +105,6 @@ Follow [N8N-GUIDE.md](N8N-GUIDE.md). In short: run n8n for free, import
 `n8n/incident-routing-workflow.json`, connect the OpenRouter credential, keep the Python service from step 11
 running, open the chat and send the same sentence.
 
-## Step 13. Record the demo
-
-Follow [DEMO-SCRIPT.md](DEMO-SCRIPT.md).
-
 ## Changing things later
 
 | I want to... | Do this |

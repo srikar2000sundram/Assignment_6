@@ -150,7 +150,6 @@ pytest -q          # 38 tests, about a minute (each test starts the real MCP ser
 ## More documentation
 
 [Architecture](docs/ARCHITECTURE.md) · [Step by step and decisions](docs/STEP-BY-STEP-AND-DECISIONS.md) ·
-[API and tools](docs/API-AND-TOOLS-REFERENCE.md) · [Testing and troubleshooting](docs/TESTING-AND-TROUBLESHOOTING.md) ·
-[Demo script](docs/DEMO-SCRIPT.md)
+[API and tools](docs/API-AND-TOOLS-REFERENCE.md) · [Testing and troubleshooting](docs/TESTING-AND-TROUBLESHOOTING.md)
 
 Repository: <https://github.com/srikar2000sundram/Assignment_6>

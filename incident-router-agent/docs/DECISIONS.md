@@ -4,7 +4,7 @@
 
 | Need | We chose | Why (in plain words) | Alternatives | Cost of our choice |
 | ---- | -------- | -------------------- | ------------ | ------------------ |
-| Language | **Python 3.11+** | You asked for Python; readable; best AI library support | JavaScript, Go | Slower than Go (irrelevant here) |
+| Language | **Python 3.11+** | Readable; best AI library support | JavaScript, Go | Slower than Go (irrelevant here) |
 | Web service | **FastAPI** | Small, fast, checks inputs automatically, writes `/docs` for free | Flask (simpler, no auto-validation), Django (heavy) | Needs an async mindset |
 | Web server | **uvicorn** | The standard server for FastAPI | gunicorn + uvicorn workers for production | Single process by default |
 | Typed data | **pydantic v2** | Rejects bad data early; self-documenting models | dataclasses (no validation), attrs | An extra library |

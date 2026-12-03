@@ -52,16 +52,6 @@ incident-router-agent/    src, tests, data, n8n, traces, docs, scripts
 README.md                 this file
 ```
 
-## What to submit
-
-| Task 1 | Task 2 |
-| ------ | ------ |
-| Code and README | JSON export of the workflow (`n8n/incident-routing-workflow.json`, or your exported copy) |
-| `data/guests.json` | Short demo video |
-| `traces/reference-prompts.md` (from your real model) | `traces/reference-incidents.md` (optional, supports the video) |
-| `DESIGN-NOTE.md` (half page) | |
-| 2 to 3 minute demo video | |
-
 ## Documentation map
 
 | Topic | Task 1 | Task 2 |
@@ -71,4 +61,4 @@ README.md                 this file
 | Step by step, decisions, troubleshooting | `docs/STEP-BY-STEP-AND-DECISIONS.md` | `docs/STEP-BY-STEP.md`, `docs/DECISIONS.md`, `docs/TESTING-AND-TROUBLESHOOTING.md` |
 | API and tool reference | `docs/API-AND-TOOLS-REFERENCE.md` | `docs/ARCHITECTURE.md` (section 11) |
 | Testing | `docs/TESTING-AND-TROUBLESHOOTING.md` | `docs/TESTING-AND-TROUBLESHOOTING.md` |
-| n8n and demo | `docs/DEMO-SCRIPT.md` | `docs/N8N-GUIDE.md`, `docs/DEMO-SCRIPT.md` |
+| n8n workflow | not used | `docs/N8N-GUIDE.md` |

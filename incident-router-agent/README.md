@@ -24,10 +24,10 @@ Everything is **free and open source**, and the logic is written in **Python**.
 | Deliverable in the brief | Where it is |
 | ------------------------ | ----------- |
 | JSON export of the n8n workflow | [`n8n/incident-routing-workflow.json`](n8n/incident-routing-workflow.json) (see [the n8n guide](docs/N8N-GUIDE.md)) |
-| Short demo video | You record it; the script is in [docs/DEMO-SCRIPT.md](docs/DEMO-SCRIPT.md) |
+| Short demo video | Recorded and shared separately |
 | The same agent in plain Python (the "twin") | `src/incident_router/`, with 78 tests |
 
-**Why two versions?** The brief asks for an n8n workflow, and you asked for everything to be Python-centric.
+**Why two versions?** The brief asks for an n8n workflow, and the project is Python-centric.
 So the real logic (hiding secrets, parsing, severity, directory lookup, safety checks, formatting) is Python and
 fully tested. The n8n workflow is a thin shell around it: it provides the chat box and the AI Agent node, and
 calls the Python service for each step. You can also use the Python service on its own.
@@ -83,7 +83,6 @@ uvicorn incident_router.api:app --port 8000     # then open http://127.0.0.1:800
 | [docs/DECISIONS.md](docs/DECISIONS.md) | Every tool and design choice, why, and the alternatives |
 | [docs/N8N-GUIDE.md](docs/N8N-GUIDE.md) | Run free n8n, import the workflow, connect OpenRouter, use ngrok |
 | [docs/TESTING-AND-TROUBLESHOOTING.md](docs/TESTING-AND-TROUBLESHOOTING.md) | The tests, deployment, and fixes for common problems |
-| [docs/DEMO-SCRIPT.md](docs/DEMO-SCRIPT.md) | What to say and show in the video |
 
 ## Honest limits
 
