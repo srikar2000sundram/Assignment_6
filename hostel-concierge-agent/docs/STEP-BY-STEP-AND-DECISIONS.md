@@ -43,7 +43,7 @@ No account option: install Ollama, run `ollama pull llama3.1`, set `LLM_MODEL=ol
 concierge-chat --reference --approve yes
 ```
 **Expect:** the four prompts R1 to R4 with the tool calls and replies, saved to `traces/reference-prompts.md`.
-This is the file to submit. `--approve yes` automatically approves R2 so the file shows the full flow.
+`--approve yes` automatically approves R2 so the file shows the full flow.
 
 ### Step 7. Chat yourself
 Terminal: `concierge-chat --guest g001` (it asks you to approve or reject).

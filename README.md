@@ -2,6 +2,8 @@
 
 **GitHub:** <https://github.com/srikar2000sundram/Assignment_6>
 
+**New here? Start with the user guides:** [Task 1](user-guide/Task1-Hostel-Concierge-User-Guide.md) · [Task 2](user-guide/Task2-Incident-Router-User-Guide.md) (PDF copies are in the same folder)
+
 Two tasks, each in its own self-contained folder. **Everything is free and open source and the logic is Python.**
 
 | Task | Folder | What it is | Status |

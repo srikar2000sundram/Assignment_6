@@ -2,7 +2,7 @@
 stand-in for the language model (no API key needed).
 
 This proves the plumbing. It does NOT show how a real model behaves, so its output is saved separately as
-traces/offline-pipeline-check.md and must not be submitted as the reference-prompt output.
+traces/offline-pipeline-check.md and is not a substitute for the reference-prompt output.
 For that, run:  concierge-chat --reference --approve yes   (needs LLM_MODEL and that provider's API key).
 """
 

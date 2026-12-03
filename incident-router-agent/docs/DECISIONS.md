@@ -15,7 +15,7 @@
 | Directory | **CSV file** | Free, no sign-in, opens in any spreadsheet tool, easy to test | Google Sheet (matches the brief, needs OAuth), SQLite (overkill) | No live editing by non-technical staff |
 | Redaction | **Regular expressions** | Free, instant, fully testable, no model needed | Microsoft Presidio (free, smarter, big install), an LLM (leaks the data first!) | Can miss odd formats; over-masks on purpose |
 | Parsing the sentence | **Regular expressions** | Predictable; never invents numbers | Ask the LLM to extract fields (flexible, but can guess) | Less flexible with unusual wording |
-| Severity and urgency | **Plain rules with named thresholds** | Easy to explain to a reviewer | A trained model (needs data), the LLM (not repeatable) | Thresholds are judgement calls |
+| Severity and urgency | **Plain rules with named thresholds** | Easy to explain | A trained model (needs data), the LLM (not repeatable) | Thresholds are judgement calls |
 | Validation | **Rules + one retry + repair** | Repeatable; the brief allows "simple logic" | A second LLM as judge (costs calls, can be wrong too) | Rules only know what we wrote |
 | Workflow tool | **n8n (self-hosted, free)** | The brief requires an n8n JSON export | Node-RED, Apache Airflow, Zapier (paid) | n8n's Community Edition has limits (no shared credentials) |
 | Public tunnel | **ngrok free** (only if n8n is in the cloud and needs to reach your PC) | Classmates used it | cloudflared tunnel (free), localtunnel | Free URLs change on restart |
@@ -48,7 +48,7 @@ replace only the wrong labels with the safe defaults and tell the user. This is 
 ### 6. Why two projects share a design but not code
 Task 1 (hostel) and Task 2 (incidents) both have a tool-calling loop, a step limit and a fallback idea, but they are
 different products with different tools. Sharing a library would couple them for no gain, so each folder is
-self-contained and can be submitted alone.
+self-contained and can be used alone.
 
 ### 7. n8n as a thin shell
 n8n runs JavaScript in Code nodes, not Python. Rather than duplicate the rules in two languages, the workflow calls the

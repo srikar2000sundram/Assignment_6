@@ -1,7 +1,7 @@
 """Command line: ``incident-router "checkout fails for about 300 customers since 45 minutes"``.
 
 Add ``--no-llm`` to use the keyword router only (no key, no internet). ``--examples`` runs the five reference
-incidents and writes ``traces/reference-incidents.md`` (use it with your real model for the submission).
+incidents and writes ``traces/reference-incidents.md`` (run it with a real model).
 """
 
 from __future__ import annotations

@@ -97,8 +97,8 @@ Run as the guest in room 305. Expected behaviour:
 * `traces/reference-r3-blocked.md`: a real-model run where the server refuses room 204 (`access_denied`).
 * `traces/offline-pipeline-check.md`: the same four prompts through the real loop with a **scripted** model
   (shows the exact tool calls, the approval and the block).
-* `traces/reference-prompts.md`: created by `concierge-chat --reference --approve yes` with **your real model**.
-  **This is the file to submit**; it needs `LLM_MODEL` and an API key, which are not stored in this repository.
+* `traces/reference-prompts.md`: created by `concierge-chat --reference --approve yes` with a real model.
+  It needs `LLM_MODEL` and an API key, which are not stored in this repository.
 
 ## Showing the step limit
 

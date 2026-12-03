@@ -78,9 +78,9 @@ ngrok http 8000
 Copy the `https://....ngrok-free.app` address and replace `http://host.docker.internal:8000` in the three HTTP nodes.
 The free address changes on each restart. If both n8n and the Python service run on your PC, you do **not** need ngrok.
 
-## Step 7. Export the JSON (the deliverable)
+## Step 7. Export the JSON
 
-After it works, **Workflows, the menu, Download**. Submit that file (it contains no secrets: credentials are
+After it works, **Workflows, the menu, Download**. The downloaded file is safe to share (it contains no secrets: credentials are
 referenced by name, not stored in the file).
 
 ## Fixes for common import problems
